@@ -1,0 +1,24 @@
+<%= render DS::Dialog.new do |dialog| %>
+  <% dialog.with_header(title: t(".title")) do %>
+    <%= render DS::Pill.new(label: t(".preview")) %>
+  <% end %>
+  <% dialog.with_body do %>
+    <div class="space-y-4">
+      <p class="text-sm text-secondary"><%= t(".description") %></p>
+      <ol class="list-decimal pl-5 space-y-1 text-sm text-secondary">
+        <li><%= t(".steps.request") %></li>
+        <li><%= t(".steps.download") %></li>
+        <li><%= t(".steps.upload") %></li>
+      </ol>
+
+      <% if @error %>
+        <%= render DS::Alert.new(message: @error, variant: :error, live: :alert) %>
+      <% end %>
+
+      <%= styled_form_with scope: :purchase_import, url: purchase_imports_path, multipart: true, class: "space-y-3", data: { turbo_frame: "_top" } do |f| %>
+        <%= f.file_field :files, multiple: true, required: true, accept: ".csv,text/csv", label: t(".files") %>
+        <%= f.submit t(".submit") %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

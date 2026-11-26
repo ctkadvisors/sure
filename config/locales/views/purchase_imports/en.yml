@@ -1,0 +1,21 @@
+---
+en:
+  purchase_imports:
+    new:
+      title: Import Amazon orders
+      preview: Preview
+      description: Each shipment becomes a purchase with its items, linked to the card payment that paid for it.
+      steps:
+        request: On Amazon, open Privacy Central, choose Request your data and ask for Your Orders.
+        download: When Amazon emails that your data is ready, download it and unzip it.
+        upload: Upload the Retail.OrderHistory CSV files from the Your Orders folder.
+      files: Order history CSV files
+      submit: Import orders
+    create:
+      success: "Imported %{created} shipments; %{skipped} were already there. Their payments are being matched."
+    errors:
+      no_file: Choose at least one order history CSV file.
+      too_many_files: "Upload at most %{count} files at a time."
+      too_large: The file is larger than 10 MB.
+      unreadable: The file isn't a readable CSV file.
+      not_order_history: "This isn't an Amazon order history file. Missing columns: %{columns}"

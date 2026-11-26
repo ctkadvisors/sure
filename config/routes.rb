@@ -777,6 +777,7 @@ Rails.application.routes.draw do
   end
 
   resources :receipt_scans, only: %i[new create]
+  resources :purchase_imports, only: %i[new create]
 
   resources :purchases, only: %i[index show] do
     member do

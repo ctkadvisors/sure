@@ -34,6 +34,7 @@ pl:
     sources:
       email: Zamówienie z maila
       receipt: Paragon
+      order_export: Historia zamówień
     statuses:
       processing: Odczytywanie
       awaiting_payment: Czeka na płatność
@@ -77,6 +78,7 @@ pl:
       summary: "Model %{model}, prompt %{prompt}."
     index:
       title: Zakupy
+      import_order_history: Importuj zamówienia z Amazon
       tabs_label: Pokaż
       tabs:
         all: Wszystkie

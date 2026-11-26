@@ -26,6 +26,7 @@ en:
     sources:
       email: Order email
       receipt: Receipt
+      order_export: Order history
     statuses:
       processing: Reading
       awaiting_payment: Waiting for payment
@@ -69,6 +70,7 @@ en:
       summary: "Model %{model}, prompt %{prompt}."
     index:
       title: Purchases
+      import_order_history: Import Amazon orders
       tabs_label: Show
       tabs:
         all: All
@@ -81,7 +83,7 @@ en:
       no_date: No date
       empty:
         title: No purchases yet
-        description: Forward order confirmation emails to the order mailbox, or scan a receipt, and they'll show up here.
+        description: Forward order confirmation emails to the order mailbox, scan a receipt or import your Amazon order history, and they'll show up here.
     show:
       back: All purchases
       order_number: Order number

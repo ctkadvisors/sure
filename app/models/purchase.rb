@@ -22,7 +22,7 @@ class Purchase < ApplicationRecord
   # The receipt or invoice files of an emailed purchase; they also go onto its linked transaction.
   has_many_attached :receipt_files
 
-  enum :source, { email: "email", receipt: "receipt" }, validate: true
+  enum :source, { email: "email", receipt: "receipt", order_export: "order_export" }, validate: true
   enum :status, {
     processing: "processing",
     awaiting_payment: "awaiting_payment",

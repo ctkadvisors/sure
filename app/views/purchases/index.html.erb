@@ -2,6 +2,7 @@
 <div class="space-y-4 pb-6 lg:pb-12">
   <header class="flex justify-between items-center gap-2">
     <h1 class="text-xl font-medium text-primary"><%= t(".title") %></h1>
+    <%= render DS::Link.new(text: t(".import_order_history"), href: new_purchase_import_path, variant: :secondary, icon: "upload", frame: :modal) %>
   </header>
 
   <%= render "purchases/summary", summary: @summary %>
