@@ -50,6 +50,20 @@ class Purchase::AmazonOrderHistoryTest < ActiveSupport::TestCase
     assert_equal Date.new(2026, 11, 10), @family.purchases.find_by!(order_number: "112-0000010-0000010").ordered_on
   end
 
+  test "reads exports with the column names Amazon uses since February 2026" do
+    csv = <<~CSV
+      ASIN,Billing Address,Currency,Item Serial Number,Order Date,Order ID,Order Status,Original Quantity,Payment Method Type,Product Name,Ship Date,Shipment Status,Total Amount,Unit Price
+      B000000009,Not Available,USD,Not Available,2026-11-14T15:00:00Z,112-0000020-0000020,Closed,3,Visa - 1234,Notebook,2026-11-15T15:00:00Z,Shipped,6.48,2.00
+    CSV
+
+    Purchase::AmazonOrderHistory.import!(user: @user, files: [ StringIO.new(csv) ])
+
+    purchase = @family.purchases.find_by!(order_number: "112-0000020-0000020")
+    assert_equal BigDecimal("6.48"), purchase.total
+    assert purchase.paid_by_card?
+    assert_equal BigDecimal("3"), purchase.items.first.quantity
+  end
+
   test "importing the same file again skips what is already there" do
     import
     result = import

@@ -1,12 +1,19 @@
 require "csv"
 
-# Reads the order history Amazon hands out under Privacy Central's "Request your data" (the
-# Retail.OrderHistory.*.csv files) into purchases, one per shipment: Amazon charges the card when
+# Reads the order history Amazon hands out under Privacy Central's "Request your data" ("Order
+# History.csv", formerly Retail.OrderHistory.*.csv) into purchases, one per shipment: Amazon charges the card when
 # a shipment leaves, so a shipment's items are what one bank transaction paid for.
 class Purchase::AmazonOrderHistory
   MERCHANT = "Amazon".freeze
   MERCHANT_DOMAIN = "amazon.com".freeze
   REQUIRED_HEADERS = [ "Order ID", "Order Date", "Product Name", "Total Owed" ].freeze
+  # Exports since February 2026 rename these columns; read both under the older names.
+  RENAMED_HEADERS = {
+    "Total Amount" => "Total Owed",
+    "Original Quantity" => "Quantity",
+    "Payment Method Type" => "Payment Instrument Type",
+    "Gift Recipient Contact" => "Gift Recipient Contact Details"
+  }.freeze
   MAX_FILES = 10
   CARD_PATTERN = /visa|master\s*card|amex|american express|discover|jcb|diners|credit|debit/i
   # Gift card balance, points or rewards pay part of an order without a bank charge.
@@ -57,13 +64,18 @@ class Purchase::AmazonOrderHistory
 
         text = file.read.to_s.dup.force_encoding(Encoding::UTF_8).scrub.delete_prefix("﻿")
         table = CSV.parse(text, headers: true)
-        missing = REQUIRED_HEADERS - table.headers.compact.map(&:strip)
+        missing = REQUIRED_HEADERS - table.headers.compact.map { header(_1) }
         raise InvalidFile, I18n.t("purchase_imports.errors.not_order_history", columns: missing.join(", ")) if missing.any?
 
-        table.map { |row| row.to_h.transform_keys { _1.to_s.strip } }
+        table.map { |row| row.to_h.transform_keys { header(_1) } }
       rescue CSV::MalformedCSVError
         raise InvalidFile, I18n.t("purchase_imports.errors.unreadable")
       end
+    end
+
+    def header(name)
+      name = name.to_s.strip
+      RENAMED_HEADERS.fetch(name, name)
     end
 
     def cancelled?(row)
